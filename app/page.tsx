@@ -1,65 +1,78 @@
-import Image from "next/image";
+import Link from "next/link";
+import products from "../data/products.json";
 
 export default function Home() {
+  const featured = [...products].sort((a, b) => b.rating - a.rating).slice(0, 6);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="max-w-5xl mx-auto px-6 py-16">
+      <div className="text-center mb-16">
+        <h1 className="text-5xl font-bold tracking-tight mb-4">
+          Your products, your revenue —{" "}
+          <span className="text-emerald-400">even from AI</span>
+        </h1>
+        <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-6">
+          Every time an AI checks your prices, you earn. AI shopping agents
+          crawl product pages constantly — now they pay for it.
+        </p>
+        <p className="text-gray-500 max-w-xl mx-auto mb-8">
+          Perplexity Shopping, ChatGPT browsing, and dozens of AI comparison
+          engines scrape e-commerce sites daily. ShopCrawl turns that traffic
+          into revenue with micropayments per page.
+        </p>
+        <Link
+          href="/products"
+          className="inline-block px-6 py-3 bg-emerald-500 text-white font-semibold rounded-lg hover:bg-emerald-400 transition-colors"
+        >
+          Browse Products
+        </Link>
+      </div>
+
+      <div className="mb-12">
+        <h2 className="text-sm font-medium text-gray-500 uppercase tracking-wider mb-4">
+          Top Rated Products
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {featured.map((p) => (
+            <Link
+              key={p.id}
+              href={`/products/${p.id}`}
+              className="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-gray-600 transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <img src={p.image} alt={p.name} className="w-full h-40 object-cover" />
+              <div className="p-3">
+                <div className="font-medium text-sm truncate">{p.name}</div>
+                <div className="flex items-center justify-between mt-1">
+                  <span className="text-emerald-400 font-bold">${p.price.toFixed(2)}</span>
+                  <span className="text-xs text-yellow-400">{"★".repeat(Math.round(p.rating))} {p.rating}</span>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <div className="bg-gray-900 border border-gray-800 rounded-lg p-6">
+        <h2 className="text-lg font-semibold mb-3">Pricing for AI Agents</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+          <div className="flex flex-col gap-1">
+            <span className="text-gray-400">Product listing</span>
+            <span className="font-mono text-emerald-400">$0.001</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="text-gray-400">Product detail</span>
+            <span className="font-mono text-emerald-400">$0.002</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="text-gray-400">After 10 pages</span>
+            <span className="font-mono text-green-400">20% off</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="text-gray-400">After 25 pages</span>
+            <span className="font-mono text-green-400">40% off</span>
+          </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
